@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Design · Blake Anglin</title>
+<meta name="description" content="Print design portfolio of Blake Anglin: a 12-page booklet for Exclusive Vacations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F8D77F;
+    --yellow-deep: #F2C653;
+    --cream: #F5ECD7;
+    --grey: #9B978F;
+    --mint: #C9F7EA;
+    --ink: #111;
+    --muted: #4a4a4a;
+    --paper: #FFFDF8;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: "Hind", system-ui, sans-serif; font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+  .display { font-family: "Outfit", sans-serif; font-weight: 900; line-height: .92; letter-spacing: -.5px; }
+
+  /* nav */
+  .progress { position: fixed; inset: 0 0 auto 0; height: 5px; background: var(--yellow-deep); transform-origin: left; transform: scaleX(0); z-index: 50; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background .3s, box-shadow .3s, padding .3s; padding: 22px 0; }
+  .nav.scrolled { background: rgba(255,253,248,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(0,0,0,.06); padding: 12px 0; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .mark { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: "Outfit", sans-serif; }
+  .mark svg { width: 36px; height: 35px; flex: none; fill: var(--ink); transition: transform .4s cubic-bezier(.2,.9,.3,1.5); }
+  .mark:hover svg { transform: rotate(-12deg) scale(1.08); }
+  .mark strong { display: block; font-weight: 900; font-size: 21px; letter-spacing: .5px; line-height: 1; }
+  .mark small { display: block; font-size: 8.5px; letter-spacing: .4px; font-weight: 400; margin-top: 2px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .5px; }
+  .nav ul a { text-decoration: none; position: relative; padding: 4px 0; }
+  .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 3px; background: var(--yellow-deep); transform: scaleX(0); transition: transform .3s; }
+  .nav ul a:hover::after, .nav ul a[aria-current]::after { transform: scaleX(1); }
+
+  /* hero */
+  .hero { background: var(--cream); position: relative; overflow: hidden; padding: 170px 0 110px; }
+  .eyebrow { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 3px; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+  .eyebrow::before { content: ""; width: 40px; height: 3px; background: var(--ink); border-radius: 3px; }
+  .hero h1 { font-size: clamp(64px, 13vw, 170px); margin: 18px 0 26px; }
+  .hero h1 span { display: inline-block; animation: lineUp .9s cubic-bezier(.2,.9,.3,1) both; }
+  .hero h1 .y { color: var(--yellow-deep); text-shadow: 6px 6px 0 var(--ink); animation-delay: .12s; }
+  .hero .lead { max-width: 560px; font-size: 20px; color: var(--muted); animation: fadeUp .8s ease .35s both; }
+  .index { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; animation: fadeUp .8s ease .5s both; }
+  .index a { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 15px; text-decoration: none; padding: 10px 18px; border: 3px solid var(--ink); border-radius: 99px; background: var(--paper); transition: transform .25s, box-shadow .25s, background .25s; }
+  .index a b { color: var(--grey); margin-right: 6px; }
+  .index a:hover { background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); transform: translate(-3px,-3px); }
+  .floaty { position: absolute; pointer-events: none; }
+  .f1 { right: 7%; top: 22%; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); animation: pop 1s cubic-bezier(.2,.9,.3,1.3) .3s both, bob 7s ease-in-out 1.3s infinite; }
+  .f2 { right: 19%; top: 52%; width: 90px; height: 90px; border-radius: 18px; background: var(--mint); animation: pop 1s cubic-bezier(.2,.9,.3,1.3) .45s both, spinSlow 18s linear infinite; }
+  .f3 { right: 4%; bottom: 12%; width: 70px; height: 78px; background: var(--grey); clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); animation: pop 1s cubic-bezier(.2,.9,.3,1.3) .6s both; }
+
+  /* project */
+  .project { padding: 120px 0; position: relative; }
+  .project:nth-of-type(even) { background: var(--cream); }
+  .p-head { display: grid; grid-template-columns: auto 1fr; gap: 10px 34px; align-items: end; margin-bottom: 46px; }
+  .p-num { font-family: "Outfit", sans-serif; font-weight: 900; font-size: clamp(70px, 10vw, 140px); line-height: .8; color: #e5dfd1; }
+  .project:nth-of-type(even) .p-num { color: var(--paper); }
+  .p-title h2 { font-size: clamp(40px, 6vw, 76px); }
+  .p-title .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; background: var(--ink); color: #fff; }
+  .tag.alt { background: var(--mint); color: var(--ink); }
+  .tag.alt2 { background: var(--yellow); color: var(--ink); }
+  .p-desc { grid-column: 2; max-width: 620px; color: var(--muted); margin-top: 10px; }
+
+  /* browser frame */
+  .browser { border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0,0,0,.25), 0 0 0 3px var(--ink); overflow: hidden; position: relative; }
+  .browser .bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--ink); }
+  .browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #444; }
+  .browser .bar i:nth-child(1) { background: var(--yellow-deep); }
+  .browser .bar i:nth-child(2) { background: var(--mint); }
+  .browser .bar span { margin-left: 12px; flex: 1; max-width: 360px; height: 20px; border-radius: 99px; background: #2a2a2a; color: #aaa; font-size: 12px; line-height: 21px; padding: 0 12px; font-family: "Outfit", sans-serif; overflow: hidden; white-space: nowrap; }
+  .browser .screen { display: block; width: 100%; aspect-ratio: 1600 / 1015; object-fit: cover; object-position: top; background: #eee; border: 0; padding: 0; cursor: zoom-in; }
+  .browser .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* scroll-on-hover tall shot */
+  .tall { position: relative; overflow: hidden; aspect-ratio: 1600 / 1015; cursor: zoom-in; }
+  .tall img { width: 100%; height: auto; transform: translateY(0); transition: transform 7s cubic-bezier(.45,0,.55,1); }
+  .tall:hover img, .tall.run img { transform: translateY(calc(-100% + var(--h, 500px))); }
+  .hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-family: "Outfit", sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 14px; pointer-events: none; transition: opacity .3s; }
+  .tall:hover .hint, .tall.run .hint { opacity: 0; }
+
+  .duo { display: grid; grid-template-columns: 1fr 240px; gap: 40px; align-items: center; }
+  .phone { border-radius: 38px; padding: 12px; background: var(--ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,.35); }
+  .phone .tall { aspect-ratio: 9 / 19.5; border-radius: 28px; }
+  .phone .tall img { transition-duration: 10s; }
+
+  /* thumbs */
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; margin-top: 30px; }
+  .thumb { border: 0; padding: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; color: inherit; }
+  .thumb .img { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 3px var(--ink); aspect-ratio: 16 / 10; transition: transform .3s, box-shadow .3s; background: #ddd; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+  .thumb:hover .img, .thumb:focus-visible .img { transform: translate(-3px,-3px); box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px var(--yellow-deep); }
+  .thumb:hover img { transform: scale(1.05); }
+  .thumb span { display: block; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 14px; margin-top: 10px; }
+  .thumb:focus-visible { outline: none; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(17,17,17,.94); display: none; flex-direction: column; }
+  .lb.open { display: flex; animation: fadeIn .25s ease; }
+  .lb-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; color: #fff; font-family: "Outfit", sans-serif; gap: 16px; }
+  .lb-top b { font-weight: 800; font-size: 16px; }
+  .lb-top small { color: #aaa; font-size: 14px; margin-left: 10px; }
+  .lb-stage { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 0 70px 30px; overscroll-behavior: contain; }
+  .lb-stage img { max-width: min(1400px, 100%); height: auto; border-radius: 10px; margin: auto; }
+  .lb-stage img.tallimg { margin: 0 auto; }
+  .lb-btn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--yellow); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .2s; }
+  .lb-btn:hover { transform: scale(1.08); }
+  .lb-btn svg { width: 18px; height: 18px; }
+  .lb-prev, .lb-next { position: fixed; top: 50%; margin-top: -24px; }
+  .lb-prev { left: 14px; } .lb-next { right: 14px; }
+  .lb-close { background: #fff; }
+
+  /* CTA */
+  .cta { background: var(--yellow); text-align: center; padding: 120px 0 60px; position: relative; overflow: hidden; }
+  .cta .display { font-size: clamp(44px, 8vw, 110px); margin-bottom: 36px; }
+  .cta .display em { font-style: normal; color: var(--paper); text-shadow: 6px 6px 0 var(--ink); }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: .5px; padding: 15px 26px; border-radius: 99px; text-decoration: none; border: 3px solid var(--ink); transition: transform .25s, box-shadow .25s, background .25s; }
+  .btn-solid { background: var(--ink); color: #fff; }
+  .btn-solid:hover { box-shadow: 6px 6px 0 var(--paper); transform: translate(-3px,-3px); }
+  .btn-ghost:hover { background: var(--paper); box-shadow: 6px 6px 0 var(--ink); transform: translate(-3px,-3px); }
+  .btn svg { width: 16px; transition: transform .25s; }
+  .btn:hover svg { transform: translateX(4px); }
+  .foot { margin-top: 90px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; flex-wrap: wrap; gap: 12px; }
+  .big-v { position: absolute; width: 380px; height: 366px; right: 4%; top: 50%; margin-top: -183px; opacity: .1; fill: var(--ink); animation: sway 9s ease-in-out infinite; pointer-events: none; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @keyframes lineUp { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes bob { 50% { transform: translateY(-16px); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes blink { 50% { opacity: .2; } }
+  @keyframes sway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-10px); } }
+
+  @media (max-width: 991px) {
+    .wrap { padding: 0 28px; }
+    .duo { grid-template-columns: 1fr 200px; gap: 26px; }
+    .f2 { display: none; }
+  }
+  @media (max-width: 767px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    .nav ul { gap: 18px; font-size: 14px; }
+    .nav ul li.hide-sm { display: none; }
+    .hero { padding: 130px 0 80px; }
+    .f1 { width: 90px; height: 90px; right: -20px; top: 16%; }
+    .f3 { display: none; }
+    .project { padding: 80px 0; }
+    .p-head { grid-template-columns: 1fr; gap: 6px; }
+    .p-desc { grid-column: 1; }
+    .duo { grid-template-columns: 1fr; }
+    .phone { width: 220px; margin: 0 auto; }
+    .thumbs { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .lb-stage { padding: 0 12px 80px; }
+    .lb-prev, .lb-next { top: auto; bottom: 16px; margin: 0; }
+    .lb-prev { left: calc(50% - 60px); } .lb-next { right: calc(50% - 60px); }
+    .big-v { width: 220px; height: 212px; right: 12px; top: auto; bottom: 60px; margin: 0; }
+    .browser .bar span { display: none; }
+  }
+  @media (max-width: 479px) {
+    .mark small { display: none; }
+    .nav ul { gap: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* logo boards */
+  .board { display: block; width: 100%; border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(0,0,0,.25), 0 0 0 3px var(--ink); cursor: zoom-in; aspect-ratio: 16 / 9; transition: transform .35s, box-shadow .35s; }
+  .board img { width: 100%; height: 100%; object-fit: cover; }
+  .board:hover { transform: translate(-4px,-4px); box-shadow: 0 30px 60px -20px rgba(0,0,0,.25), 0 0 0 3px var(--ink), 10px 10px 0 3px var(--yellow-deep); }
+  .thumb .img { aspect-ratio: 16 / 9; }
+  .thumb img { object-position: center; }
+  .swatches { display: flex; gap: 8px; margin-top: 16px; }
+  .swatches i { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
+  @media (max-width: 479px) { .nav ul { gap: 12px; font-size: 13px; } }
+
+
+  /* booklet */
+  .book { background: var(--cream); border-radius: 22px; box-shadow: 0 0 0 3px var(--ink); padding: 40px 40px 24px; }
+  .spread { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: 0 auto; filter: drop-shadow(0 24px 30px rgba(0,0,0,.28)); }
+  .spread.single { grid-template-columns: 1fr 1fr; }
+  .spread.front .leaf { grid-column: 2; }
+  .spread.back .leaf { grid-column: 1; }
+  .leaf { border: 0; padding: 0; background: #fff; cursor: zoom-in; aspect-ratio: 612 / 792; overflow: hidden; display: block; animation: leafIn .45s ease both; }
+  .leaf img { width: 100%; height: 100%; object-fit: cover; }
+  .spread .leaf:first-child:not(:last-child) { box-shadow: inset -18px 0 24px -18px rgba(0,0,0,.45); }
+  .spread .leaf:first-child:not(:last-child) img { mix-blend-mode: multiply; }
+  .book-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; font: 800 14px "Outfit", sans-serif; letter-spacing: 1px; }
+  .book-ctl .lb-btn { border: 3px solid var(--ink); }
+  .book-label { min-width: 220px; text-align: center; }
+  @keyframes leafIn { from { opacity: 0; transform: translateY(8px); } }
+  .thumbs { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .thumb .img { aspect-ratio: 612 / 792; }
+  @media (max-width: 767px) { .book { padding: 20px 14px 16px; } .book-label { min-width: 0; font-size: 13px; } .thumbs { grid-template-columns: repeat(3, 1fr); gap: 10px; } .thumb span { font-size: 12px; } }
+
+  /* hamburger menu (shared) */
+  .menu-btn { display: inline-flex; align-items: center; gap: 10px; font: 800 14px "Outfit", sans-serif; letter-spacing: 1.5px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 99px; padding: 8px 16px 8px 14px; cursor: pointer; transition: transform .25s, box-shadow .25s; }
+  .menu-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+  .menu-btn .lines { display: grid; gap: 4px; width: 18px; }
+  .menu-btn .lines i { display: block; height: 3px; border-radius: 3px; background: var(--ink); transition: width .25s; }
+  .menu-btn .lines i:nth-child(2) { width: 70%; }
+  .menu-btn:hover .lines i:nth-child(2) { width: 100%; }
+  .menu { position: fixed; inset: 0; z-index: 90; visibility: hidden; }
+  .menu.open { visibility: visible; }
+  .menu-shade { position: absolute; inset: 0; background: rgba(17,17,17,.55); opacity: 0; transition: opacity .35s; }
+  .menu.open .menu-shade { opacity: 1; }
+  .menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--cream); padding: 22px 34px 34px; display: flex; flex-direction: column; overflow-y: auto; transform: translateX(100%); transition: transform .45s cubic-bezier(.2,.9,.3,1); box-shadow: -3px 0 0 var(--ink); }
+  .menu.open .menu-panel { transform: none; }
+  .menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  .menu-top span { font: 600 13px "Outfit", sans-serif; letter-spacing: 3px; color: var(--muted, #4a4a4a); }
+  .menu-close { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); cursor: pointer; display: grid; place-items: center; transition: transform .25s, background .25s; }
+  .menu-close:hover { background: var(--yellow); transform: rotate(90deg); }
+  .menu-close svg { width: 16px; height: 16px; }
+  .menu h3 { font: 800 12px "Outfit", sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); margin: 10px 0 8px; display: flex; align-items: center; gap: 10px; }
+  .menu h3::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: rgba(17,17,17,.12); }
+  .menu ol { list-style: none; margin-bottom: 22px; }
+  .menu ol a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; font: 900 clamp(28px, 7vw, 38px)/1.15 "Outfit", sans-serif; letter-spacing: -.3px; color: var(--ink); padding: 4px 0; transition: transform .25s, color .25s; }
+  .menu ol a b { font-size: 13px; font-weight: 800; color: var(--grey); min-width: 22px; letter-spacing: 1px; }
+  .menu ol a:hover { transform: translateX(8px); }
+  .menu ol a:hover span, .menu ol a[aria-current] span, .menu ol a.active span { background: linear-gradient(transparent 58%, var(--yellow-deep) 58%); }
+  .menu.open ol li { animation: menuIn .5s cubic-bezier(.2,.9,.3,1) both; animation-delay: calc(.08s + var(--i) * .04s); }
+  @keyframes menuIn { from { opacity: 0; transform: translateX(30px); } }
+  .menu-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 20px; font: 800 12px "Outfit", sans-serif; letter-spacing: 1.5px; }
+  .menu-foot i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); }
+  .menu-foot i:nth-child(1) { background: var(--yellow); } .menu-foot i:nth-child(2) { background: var(--mint); border-radius: 4px; } .menu-foot i:nth-child(3) { background: var(--grey); }
+  .menu-foot span { margin-left: 6px; }
+  body.menu-open { overflow: hidden; }
+  @media (max-width: 479px) { .menu-btn { padding: 7px 12px; } .menu-btn em { display: none; } .menu-panel { padding: 18px 22px 28px; } }
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="vmark"><path d="M233.55,118.2l1.29-22.35,1.33-23.04c.16-2.84-2.98-4.65-5.35-3.09l-19.29,12.68-18.71,12.29c-2.46,1.62-1.91,5.37.92,6.21,6.39,1.88,15.23,4.67,18.77,6.71s10.38,8.3,15.2,12.9c2.13,2.03,5.66.64,5.83-2.31Z"/><path d="M225.84,127.38l-7.65-7.48c-1.53-1.5-4.06-1.15-5.13.7l-32.61,56.49c-.57.99-.57,2.21,0,3.2l4.34,7.52c.54.94,1.03,1.89,1.47,2.86,1.08,2.39,4.38,2.6,5.7.32l34.43-59.63c.75-1.3.52-2.93-.55-3.98Z"/><path d="M199.02,108.82l-10.31-2.88c-1.44-.4-2.97.22-3.72,1.52l-22.37,38.74c-.57.99-.57,2.21,0,3.2l6.07,10.52c1.23,2.13,4.31,2.13,5.54,0l26.73-46.31c1.07-1.85.11-4.22-1.95-4.79Z"/><path d="M175.94,190.51l-61.92-107.25c-7.4-12.82-23.95-17.25-36.77-9.85h0c-12.82,7.4-17.25,23.95-9.85,36.77l61.92,107.25c7.4,12.82,23.95,17.25,36.77,9.85,12.82-7.4,17.25-23.95,9.85-36.77ZM90.45,107.94c-6.46,0-11.69-5.23-11.69-11.69s5.23-11.69,11.69-11.69,11.69,5.23,11.69,11.69-5.23,11.69-11.69,11.69ZM154.23,218.42c-6.46,0-11.69-5.23-11.69-11.69s5.23-11.69,11.69-11.69,11.69,5.23,11.69,11.69-5.23,11.69-11.69,11.69Z"/></g></defs></svg>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Versatile — back to resume">
+      <svg viewBox="62 66 182 176" aria-hidden="true"><use href="#vmark"/></svg>
+      <span><strong>VERSATILE</strong><small>WEB &amp; GRAPHIC DESIGN</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span><em style="font-style:normal">MENU</em></button>
+  </div>
+</nav>
+
+<div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="menu-shade"></div>
+  <div class="menu-panel">
+    <div class="menu-top"><span>MENU</span><button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+    <h3>Resume</h3>
+    <ol>
+      <li><a href="index.html"><b>00</b><span>Home</span></a></li>
+      <li><a href="index.html#about"><b>01</b><span>About</span></a></li>
+      <li><a href="index.html#skills"><b>02</b><span>Skills</span></a></li>
+      <li><a href="index.html#experience"><b>03</b><span>Experience</span></a></li>
+      <li><a href="index.html#education"><b>04</b><span>Education</span></a></li>
+    </ol>
+    <h3>Portfolio</h3>
+    <ol>
+      <li><a href="web-design.html"><b>01</b><span>Web Design</span></a></li>
+      <li><a href="logo-design.html"><b>02</b><span>Logo Design</span></a></li>
+      <li><a href="print-design.html" aria-current="page"><b>03</b><span>Print Design</span></a></li>
+    </ol>
+    <div class="menu-foot"><i></i><i></i><i></i><span>VERSATILE · WEB &amp; GRAPHIC DESIGN</span></div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="floaty f1"></div><div class="floaty f2"></div><div class="floaty f3"></div>
+  <div class="wrap">
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1 class="display"><span>PRINT</span> <span class="y">DESIGN</span></h1>
+    <p class="lead">Booklets and printed pieces, laid out in InDesign and built for print. Flip through the spreads or click any page to see it full size.</p>
+    <nav class="index" aria-label="Projects">
+      <a href="#exclusive-vacations"><b>01</b>Exclusive Vacations</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="project" id="exclusive-vacations">
+    <div class="wrap">
+      <div class="p-head reveal">
+        <div class="p-num">01</div>
+        <div class="p-title">
+          <h2 class="display">EXCLUSIVE VACATIONS</h2>
+          <div class="tags"><span class="tag">Print Design</span><span class="tag alt">Booklet</span><span class="tag alt2">12 Pages</span></div>
+        </div>
+        <div class="p-desc"><p>A 12-page booklet for a luxury vacation rental company founded on Anna Maria Island, written to invite homeowners into its collection. Black, gold and cream, a classic serif and full-bleed photography with angled text panels keep it feeling high-end.</p>
+          <div class="swatches" aria-hidden="true"><i style="background:#0B0B0B"></i><i style="background:#A3895A"></i><i style="background:#E9E3D3"></i><i style="background:#22304A"></i></div></div>
+      </div>
+      <div class="book reveal" style="--d:.1s">
+        <div class="spread" aria-live="polite"></div>
+        <div class="book-ctl">
+          <button class="lb-btn book-prev" type="button" aria-label="Previous spread"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="book-label"></span>
+          <button class="lb-btn book-next" type="button" aria-label="Next spread"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="thumbs" data-set="ev"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="cta">
+  <svg class="big-v" viewBox="62 66 182 176" aria-hidden="true"><use href="#vmark"/></svg>
+  <div class="wrap">
+    <h2 class="display reveal">LIKE WHAT<br>YOU <em>SEE?</em></h2>
+    <div class="btns reveal" style="--d:.15s">
+      <a class="btn btn-solid" href="index.html">View My Resume
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="logo-design.html">View Logo Design</a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Blake Anglin</span>
+      <span>Front-End Developer · Web &amp; Graphic Design</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-top">
+    <div><b class="lb-title"></b><small class="lb-count"></small></div>
+    <button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="lb-stage"><img alt=""></div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+(() => {
+  const P = 'work/print/';
+  const labels = ['Front Cover', 'Our Story', 'The Brand', 'Built by Hospitality Pros', 'What Makes a Home Exclusive', 'The Guest Experience', 'Concierge Platform', 'Performance', 'Property Care', 'The Owner Experience', 'Contact', 'Back Cover'];
+  const sets = { ev: { name: 'Exclusive Vacations', items: labels.map((l, i) => ['ev-booklet/p' + String(i + 1).padStart(2, '0') + '.jpg', l]) } };
+
+  /* booklet spreads: [1] [2,3] [4,5] ... [10,11] [12] */
+  const spreads = [[0]]; for (let i = 1; i < 11; i += 2) spreads.push([i, i + 1]); spreads.push([11]);
+  const sp = document.querySelector('.spread'), lab = document.querySelector('.book-label');
+  let si = 0;
+  function drawSpread() {
+    const pg = spreads[si];
+    sp.className = 'spread' + (pg.length === 1 ? (si === 0 ? ' single front' : ' single back') : '');
+    sp.innerHTML = pg.map(i => '<button class="leaf" type="button" data-open="ev" data-i="' + i + '" aria-label="Open page ' + (i + 1) + ', ' + labels[i] + ', full size"><img src="' + P + sets.ev.items[i][0] + '" alt="Exclusive Vacations booklet page ' + (i + 1) + '"></button>').join('');
+    lab.textContent = pg.length === 1 ? labels[pg[0]] : 'Pages ' + (pg[0] + 1) + '–' + (pg[1] + 1);
+  }
+  document.querySelector('.book-prev').onclick = () => { si = (si - 1 + spreads.length) % spreads.length; drawSpread(); };
+  document.querySelector('.book-next').onclick = () => { si = (si + 1) % spreads.length; drawSpread(); };
+  drawSpread();
+
+  /* build thumbnails */
+  document.querySelectorAll('.thumbs').forEach(box => {
+    const key = box.dataset.set;
+    sets[key].items.forEach(([src, label], i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'thumb reveal'; b.style.setProperty('--d', (i * .06) + 's');
+      b.dataset.open = key; b.dataset.i = i;
+      b.setAttribute('aria-label', 'Open ' + sets[key].name + ' ' + label + ' full size');
+      b.innerHTML = '<div class="img"><img src="' + P + src + '" alt="" loading="lazy"></div><span>' + label + '</span>';
+      box.appendChild(b);
+    });
+  });
+
+  /* lightbox */
+  const lb = document.querySelector('.lb'), img = lb.querySelector('.lb-stage img'), stage = lb.querySelector('.lb-stage');
+  let cur = null, idx = 0, last = null;
+  function show() {
+    const [src, label] = sets[cur].items[idx];
+    img.src = P + src; img.alt = sets[cur].name + ' ' + label;
+    lb.querySelector('.lb-title').textContent = sets[cur].name + ' · ' + label;
+    lb.querySelector('.lb-count').textContent = (idx + 1) + ' / ' + sets[cur].items.length;
+    stage.scrollTop = 0;
+  }
+  function open(key, i, from) { cur = key; idx = +i; last = from; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus(); }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; img.removeAttribute('src'); if (last) last.focus(); }
+  function step(d) { const n = sets[cur].items.length; idx = (idx + d + n) % n; show(); }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open]');
+    if (t) open(t.dataset.open, t.dataset.i, t);
+  });
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = () => step(-1);
+  lb.querySelector('.lb-next').onclick = () => step(1);
+  stage.addEventListener('click', e => { if (e.target === stage) close(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  let sx = null;
+  stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); sx = null; });
+
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* nav + progress */
+  const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    nav.classList.toggle('scrolled', y > 30);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script>
+(() => {
+  const m = document.querySelector('.menu'), btn = document.querySelector('.menu-btn'), panel = m.querySelector('.menu-panel');
+  const open = () => { m.classList.add('open'); document.body.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true'); m.querySelector('.menu-close').focus(); };
+  const close = () => { m.classList.remove('open'); document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); };
+  btn.onclick = open;
+  m.querySelector('.menu-close').onclick = close;
+  m.querySelector('.menu-shade').onclick = close;
+  m.querySelectorAll('ol a').forEach((a, i) => { a.parentNode.style.setProperty('--i', i); a.addEventListener('click', () => { m.classList.remove('open'); document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  addEventListener('keydown', e => {
+    if (!m.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = [...panel.querySelectorAll('a, button')], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
