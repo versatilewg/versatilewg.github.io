@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Design · Blake Anglin</title>
-<meta name="description" content="Web design portfolio of Blake Anglin: Upper Crust, Aqualux, Grace Family Church and Rush Power.">
+<meta name="description" content="Web design portfolio of Blake Anglin: Grace Family Church, Aqualux, Upper Crust and Rush Power.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -183,6 +183,31 @@
     .reveal { opacity: 1; transform: none; }
   }
 
+
+  /* logged out vs logged in (GFC) */
+  .compare { margin-top: 90px; padding-top: 70px; border-top: 3px dashed rgba(17,17,17,.15); }
+  .compare h3 { font-size: clamp(32px, 4.6vw, 56px); margin: 14px 0 16px; }
+  .compare h3 .y { color: var(--yellow-deep); text-shadow: 4px 4px 0 var(--ink); }
+  .cmp-lead { max-width: 700px; color: var(--muted); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+  .pair figure { margin: 0; }
+  .pair figcaption { font-size: 15px; line-height: 1.45; color: var(--muted); margin-top: 14px; }
+  .state { display: inline-flex; align-items: center; gap: 8px; font: 800 12px "Outfit", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 13px; border-radius: 99px; margin-bottom: 14px; background: var(--paper); border: 2px solid var(--ink); }
+  .state i { width: 9px; height: 9px; border-radius: 50%; background: var(--grey); }
+  .state.in { background: var(--yellow); }
+  .state.in i { background: #23a26d; }
+  .compare .browser .screen { aspect-ratio: 1400 / 960; }
+  .steps-head { margin-top: 60px; font: 900 clamp(22px, 2.6vw, 30px) "Outfit", sans-serif; }
+  .steps-head + p { color: var(--muted); max-width: 640px; margin-top: 6px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+  .steps .thumb .img { aspect-ratio: 776 / 300; }
+  .steps .thumb img { object-position: center; }
+  .steps .thumb small { display: block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); margin-top: 10px; }
+  .steps .thumb small + span { margin-top: 2px; }
+  @media (max-width: 991px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .compare { margin-top: 60px; padding-top: 50px; } .pair { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 479px) { .steps { grid-template-columns: 1fr; } }
+
   /* hamburger menu (shared) */
   .menu-btn { display: inline-flex; align-items: center; gap: 10px; font: 800 14px "Outfit", sans-serif; letter-spacing: 1.5px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 99px; padding: 8px 16px 8px 14px; cursor: pointer; transition: transform .25s, box-shadow .25s; }
   .menu-btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -259,34 +284,84 @@
   <div class="wrap">
     <p class="eyebrow">PORTFOLIO</p>
     <h1 class="display"><span>WEB</span> <span class="y">DESIGN</span></h1>
-    <p class="lead">Websites I've designed for food service, yachting, church and fitness brands. Click any page to see it full size.</p>
+    <p class="lead">Websites I've designed for church, yachting, food service and fitness brands. Click any page to see it full size.</p>
     <nav class="index" aria-label="Projects">
-      <a href="#uppercrust"><b>01</b>Upper Crust</a>
+      <a href="#gfc"><b>01</b>Grace Family Church</a>
       <a href="#aqualux"><b>02</b>Aqualux</a>
-      <a href="#gfc"><b>03</b>Grace Family Church</a>
+      <a href="#uppercrust"><b>03</b>Upper Crust</a>
       <a href="#rush"><b>04</b>Rush Power</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- 01 Upper Crust -->
-  <section class="project" id="uppercrust">
+  <!-- 01 GFC -->
+  <section class="project" id="gfc">
     <div class="wrap">
       <div class="p-head reveal">
         <div class="p-num">01</div>
         <div class="p-title">
-          <h2 class="display">UPPER CRUST</h2>
-          <div class="tags"><span class="tag">Web Design</span><span class="tag alt">UI</span><span class="tag alt2">6 Pages</span></div>
+          <h2 class="display">GRACE FAMILY CHURCH</h2>
+          <div class="tags"><span class="tag">Web Design</span><span class="tag alt">Front-End</span><span class="tag alt2">6 Pages</span></div>
         </div>
-        <p class="p-desc">A website for a food service company that serves Greek houses, K-12 schools, camps and colleges. Warm greens and creams, a tile pattern and bold serif headlines carry the brand from page to page.</p>
+        <p class="p-desc">The website for Grace Family Church in Tampa, with pages for locations, groups, giving and more. Rounded photo headers and clear calls to action help people find their next step, and signed-in members get a personalized home page.</p>
       </div>
       <div class="browser reveal" style="--d:.1s">
-        <div class="bar"><i></i><i></i><i></i><span>Upper Crust Food Service</span></div>
-        <button class="screen" type="button" data-open="uppercrust" data-i="0" aria-label="Open Upper Crust home page full size">
-<img src="work/web/uppercrust/home.jpg" alt="Upper Crust home page"></button>
+        <div class="bar"><i></i><i></i><i></i><span>Grace Family Church</span></div>
+        <button class="screen" type="button" data-open="gfc" data-i="0" aria-label="Open Grace Family Church home page full size"><img src="work/web/gfc/home-logged-out.jpg" alt="Grace Family Church home page"></button>
       </div>
-      <div class="thumbs" data-set="uppercrust"></div>
+      <div class="thumbs" data-set="gfc"></div>
+      <div class="compare">
+        <div class="reveal">
+          <p class="eyebrow">LOGGED OUT VS LOGGED IN</p>
+          <h3 class="display">ONE PAGE, <span class="y">TWO EXPERIENCES</span></h3>
+          <p class="cmp-lead">When members sign in, the home page becomes personal. It greets them by name with their photo and home campus, swaps the mission card for their next step, and adds a My Communities section with groups to explore.</p>
+        </div>
+        <div class="pair">
+        <figure class="reveal" style="--d:0s">
+          <span class="state out"><i></i>Logged out</span>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>gfcflorida.com</span></div>
+            <button class="screen" type="button" data-open="gfcacct" data-i="0" aria-label="Open Grace Family Church home page, logged out full size"><img src="work/web/gfc-compare/out-top.jpg" alt="Grace Family Church home page, logged out" loading="lazy"></button>
+          </div>
+          <figcaption>A welcome for everyone: the church&rsquo;s mission, a Find A Location button and a New Here card for first-time guests.</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.15s">
+          <span class="state in"><i></i>Logged in</span>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>gfcflorida.com</span></div>
+            <button class="screen" type="button" data-open="gfcacct" data-i="1" aria-label="Open Grace Family Church home page, logged in full size"><img src="work/web/gfc-compare/in-top.jpg" alt="Grace Family Church home page, logged in" loading="lazy"></button>
+          </div>
+          <figcaption>A greeting by name with the member&rsquo;s photo, a button for their home campus, and a next-step card in place of the mission.</figcaption>
+        </figure>
+        </div>
+        <div class="pair">
+        <figure class="reveal" style="--d:0s">
+          <span class="state out"><i></i>Logged out</span>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>gfcflorida.com</span></div>
+            <button class="screen" type="button" data-open="gfcacct" data-i="2" aria-label="Open Grace Family Church resources and family ministries, logged out full size"><img src="work/web/gfc-compare/out-lower.jpg" alt="Grace Family Church resources and family ministries, logged out" loading="lazy"></button>
+          </div>
+          <figcaption>Further down, guests see general resources and family ministries.</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.15s">
+          <span class="state in"><i></i>Logged in</span>
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>gfcflorida.com</span></div>
+            <button class="screen" type="button" data-open="gfcacct" data-i="3" aria-label="Open Grace Family Church My Communities section, logged in full size"><img src="work/web/gfc-compare/in-lower.jpg" alt="Grace Family Church My Communities section, logged in" loading="lazy"></button>
+          </div>
+          <figcaption>Members see My Communities, with groups to join and kids&rsquo; ministries to explore.</figcaption>
+        </figure>
+        </div>
+        <p class="steps-head reveal">The next-step card</p>
+        <p class="reveal">For members, the mission card becomes a next step. It rotates through baptism, groups and serving, and marks the steps they&rsquo;ve already completed.</p>
+        <div class="steps">
+        <button class="thumb reveal" type="button" style="--d:0s" data-open="gfcacct" data-i="4" aria-label="Open Our Mission card full size"><div class="img"><img src="work/web/gfc-compare/card-out.jpg" alt="" loading="lazy"></div><small>Logged out</small><span>Our Mission</span></button>
+        <button class="thumb reveal" type="button" style="--d:.06s" data-open="gfcacct" data-i="5" aria-label="Open Get Baptized card full size"><div class="img"><img src="work/web/gfc-compare/card-baptized.jpg" alt="" loading="lazy"></div><small>Next step</small><span>Get Baptized</span></button>
+        <button class="thumb reveal" type="button" style="--d:.12s" data-open="gfcacct" data-i="6" aria-label="Open Find Your People card full size"><div class="img"><img src="work/web/gfc-compare/card-group.jpg" alt="" loading="lazy"></div><small>Next step</small><span>Find Your People</span></button>
+        <button class="thumb reveal" type="button" style="--d:.18s" data-open="gfcacct" data-i="7" aria-label="Open You&rsquo;re Serving card full size"><div class="img"><img src="work/web/gfc-compare/card-serving.jpg" alt="" loading="lazy"></div><small>Completed</small><span>You&rsquo;re Serving</span></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -309,22 +384,23 @@
     </div>
   </section>
 
-  <!-- 03 GFC -->
-  <section class="project" id="gfc">
+  <!-- 03 Upper Crust -->
+  <section class="project" id="uppercrust">
     <div class="wrap">
       <div class="p-head reveal">
         <div class="p-num">03</div>
         <div class="p-title">
-          <h2 class="display">GRACE FAMILY CHURCH</h2>
-          <div class="tags"><span class="tag">Web Design</span><span class="tag alt">Front-End</span><span class="tag alt2">5 Pages</span></div>
+          <h2 class="display">UPPER CRUST</h2>
+          <div class="tags"><span class="tag">Web Design</span><span class="tag alt">UI</span><span class="tag alt2">6 Pages</span></div>
         </div>
-        <p class="p-desc">The website for Grace Family Church in Tampa, with pages for locations, groups, giving and more. Rounded photo headers and clear calls to action help people find their next step.</p>
+        <p class="p-desc">A website for a food service company that serves Greek houses, K-12 schools, camps and colleges. Warm greens and creams, a tile pattern and bold serif headlines carry the brand from page to page.</p>
       </div>
       <div class="browser reveal" style="--d:.1s">
-        <div class="bar"><i></i><i></i><i></i><span>Grace Family Church</span></div>
-        <button class="screen" type="button" data-open="gfc" data-i="0" aria-label="Open Grace Family Church home page full size"><img src="work/web/gfc/home.jpg" alt="Grace Family Church home page" loading="lazy"></button>
+        <div class="bar"><i></i><i></i><i></i><span>Upper Crust Food Service</span></div>
+        <button class="screen" type="button" data-open="uppercrust" data-i="0" aria-label="Open Upper Crust home page full size">
+<img src="work/web/uppercrust/home.jpg" alt="Upper Crust home page" loading="lazy"></button>
       </div>
-      <div class="thumbs" data-set="gfc"></div>
+      <div class="thumbs" data-set="uppercrust"></div>
     </div>
   </section>
 
@@ -396,8 +472,13 @@
       ['aqualux/home.jpg', 'Home'], ['aqualux/management.jpg', 'Yacht Management'], ['aqualux/charters.jpg', 'Charters'],
       ['aqualux/about.jpg', 'About'], ['aqualux/contact.jpg', 'Contact'] ] },
     gfc: { name: 'Grace Family Church', items: [
-      ['gfc/home.jpg', 'Home'], ['gfc/about.jpg', 'About'], ['gfc/location.jpg', 'Location'],
-      ['gfc/groups.jpg', 'Groups'], ['gfc/give.jpg', 'Give'] ] },
+      ['gfc/home-logged-out.jpg', 'Home'], ['gfc/about.jpg', 'About'], ['gfc/all-locations.jpg', 'Our Locations'],
+      ['gfc/find-a-group.jpg', 'Find a Group'], ['gfc/give.jpg', 'Give'], ['gfc/my-account.jpg', 'My Account'] ] },
+    gfcacct: { name: 'Grace Family Church', items: [
+      ['gfc-compare/out-top.jpg', 'Home, Logged Out'], ['gfc-compare/in-top.jpg', 'Home, Logged In'],
+      ['gfc-compare/out-lower.jpg', 'Further Down, Logged Out'], ['gfc-compare/in-lower.jpg', 'My Communities, Logged In'],
+      ['gfc-compare/card-out.jpg', 'Mission Card, Logged Out'], ['gfc-compare/card-baptized.jpg', 'Next Step: Get Baptized'],
+      ['gfc-compare/card-group.jpg', 'Next Step: Find Your People'], ['gfc-compare/card-serving.jpg', 'Completed: You\u2019re Serving'] ] },
     rush: { name: 'Rush Power', items: [
       ['rush-power/home.jpg', 'Home'], ['rush-power/full-page.jpg', 'Full Page (Desktop)'], ['rush-power/mobile.jpg', 'Full Page (Mobile)'] ] }
   };
