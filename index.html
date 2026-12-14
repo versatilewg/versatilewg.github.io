@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blake Anglin · Versatile</title>
-<meta name="description" content="Blake Anglin — Front-End Developer, Web & Graphic Design.">
+<meta name="description" content="Blake Anglin — Web Designer and Graphic Designer. End-to-end web design and development, UI/UX, responsive interfaces, design systems, branding and print.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -165,6 +165,15 @@
   .gauge .label { font-weight: 600; font-size: 16px; }
   .gauge .lvl { margin-top: 4px; font-family: "Outfit", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--c, var(--yellow)); }
 
+  .kw { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .kw li { border: 1.5px solid #3a3a3a; color: #f1ede4; border-radius: 99px; padding: 7px 16px; font-weight: 500; font-size: 15px; transition: border-color .25s, color .25s; }
+  .kw li:hover { border-color: var(--yellow); color: var(--yellow); }
+  .job ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .job li { margin: 0 0 6px; }
+  .job li::marker { color: var(--yellow-deep); }
+  .job:hover ul { color: var(--ink); }
+  .job:hover li::marker { color: var(--ink); }
+
   /* experience */
   .exp-grid { display: grid; grid-template-columns: 330px 1fr; gap: 60px; align-items: start; }
   .exp-side { position: sticky; top: 110px; }
@@ -192,14 +201,15 @@
 
   /* education */
   .edu { background: var(--cream); }
-  .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .edu-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .edu-card { background: var(--paper); border-radius: 28px; padding: 38px 34px; position: relative; overflow: hidden; transition: transform .35s, box-shadow .35s; }
   .edu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.08); }
   .edu-card .shape { position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; border-radius: 50%; background: var(--yellow); transition: transform .6s cubic-bezier(.2,.9,.3,1.4); }
   .edu-card:nth-child(2) .shape { background: var(--mint); border-radius: 30px; transform: rotate(20deg); }
+  .edu-card:nth-child(3) .shape { background: var(--yellow-deep); border-radius: 50% 50% 0 50%; opacity: .55; }
   .edu-card:hover .shape { transform: scale(1.25) rotate(45deg); }
   .edu-card .tag { font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-  .edu-card h3 { font-family: "Outfit", sans-serif; font-weight: 900; font-size: 30px; line-height: 1.1; margin: 14px 0 8px; position: relative; }
+  .edu-card h3 { font-family: "Outfit", sans-serif; font-weight: 900; font-size: 26px; line-height: 1.1; margin: 14px 0 8px; position: relative; }
   .edu-card p { font-size: 19px; position: relative; }
 
   /* footer CTA */
@@ -373,7 +383,7 @@
 
   <div class="wrap">
     <div>
-      <span class="eyebrow fade-in" style="animation-delay:.1s">Front-End Developer</span>
+      <span class="eyebrow fade-in" style="animation-delay:.1s">Web Designer &amp; Graphic Designer</span>
       <h1 class="display" aria-label="Blake Anglin">
         <span class="line"><span>BLAKE</span></span>
         <span class="line"><span>ANGLIN</span></span>
@@ -381,13 +391,13 @@
       <div class="rotator fade-in" style="animation-delay:.45s">
         <span>I</span>
         <span class="words" aria-live="polite">
-          <b class="on">design pages.</b>
+          <b class="on">design interfaces.</b>
           <b>build websites.</b>
           <b>craft logos.</b>
           <b>code apps.</b>
         </span>
       </div>
-      <p class="lead fade-in" style="animation-delay:.6s">A graphic designer turned front-end developer, blending Adobe Creative Suite and Figma with HTML and CSS, using Claude as an AI partner to build faster, and learning the basics of JavaScript and SQL.</p>
+      <p class="lead fade-in" style="animation-delay:.6s">A web and graphic designer who takes pages from concept to launch: wireframes and prototypes in Figma, visual design in Adobe Creative Suite, and responsive, accessible builds in HTML and CSS.</p>
       <div class="btns fade-in" style="animation-delay:.75s">
         <a class="btn btn-solid" href="web-design.html">View Web Design
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -426,9 +436,9 @@
     <div class="about-grid">
       <p class="statement" id="statement">I believe that my work is a reflection of my <mark>character.</mark> Self-motivated, task-oriented, and always <mark>learning.</mark></p>
       <div class="about-copy">
-        <p class="reveal">I am a graphic designer who graduated from Rasmussen University with an associate's in graphic design.</p>
-        <p class="reveal" style="--d:.1s">For the past 4 years I've worked as a front-end developer learning web design and web development, with strong experience in Adobe Creative Suite, Figma, HTML and CSS. I also have a basic working knowledge of JavaScript and SQL and keep building on it.</p>
-        <p class="reveal" style="--d:.12s">I'm proficient in using Claude (Anthropic's AI) as a partner on design and development projects: planning layouts, writing and debugging HTML and CSS, building web blocks and app screens, and turning designs into working pages faster.</p>
+        <p class="reveal">I'm a web and graphic designer with an Associate of Science in Graphic Design from Rasmussen University.</p>
+        <p class="reveal" style="--d:.1s">For 4+ years I've owned the end-to-end design and development of web pages, web apps and mobile app screens: gathering requirements, mapping user flows, wireframing and prototyping in Figma, designing in Adobe Creative Suite, then building responsive, accessible interfaces in HTML and CSS and launching them in a content management system. I also have working knowledge of JavaScript and SQL.</p>
+        <p class="reveal" style="--d:.12s">I use AI tools like Claude in my creative and development workflow to plan layouts, write and debug code, and turn designs into working pages faster.</p>
         <div class="stats">
           <div class="stat reveal" style="--d:.15s"><b data-count="4">0</b><span>Years in web</span></div>
           <div class="stat reveal" style="--d:.25s"><b data-count="5">0</b><span>Roles held</span></div>
@@ -448,6 +458,7 @@
         <div class="gauges">
           <div class="gauge reveal" data-level="90" style="--c: var(--yellow)"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg><div class="num">0%</div><div class="label">Adobe Suite</div><div class="lvl">Advanced</div></div>
           <div class="gauge reveal" data-level="70" style="--c: var(--mint); --d:.1s"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg><div class="num">0%</div><div class="label">Figma</div><div class="lvl">Proficient</div></div>
+          <div class="gauge reveal" data-level="80" style="--c: var(--yellow-deep); --d:.2s"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg><div class="num">0%</div><div class="label">UI/UX Design</div><div class="lvl">Proficient</div></div>
         </div>
       </div>
       <div class="group">
@@ -467,6 +478,10 @@
           <div class="gauge reveal" data-level="30" style="--c: #d9d5cc; --d:.2s"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="45"/><circle class="fg" cx="52" cy="52" r="45"/></svg><div class="num">0%</div><div class="label">GEO</div><div class="lvl">Basic</div></div>
         </div>
       </div>
+      <div class="group group-wide">
+        <h3>Core Skills</h3>
+        <ul class="kw reveal"><li>UI/UX Design</li><li>User Flows</li><li>Wireframing</li><li>Prototyping</li><li>Visual Design</li><li>Responsive &amp; Mobile-First Design</li><li>Web Accessibility (WCAG)</li><li>Design Systems</li><li>Front-End Development</li><li>HTML5</li><li>CSS3</li><li>Figma</li><li>Adobe Photoshop</li><li>Illustrator</li><li>XD</li><li>After Effects</li><li>Brand Identity</li><li>Logo Design</li><li>Print Design</li><li>Email Design</li><li>CMS (Rock RMS)</li><li>SEO</li><li>AI Creative Tools</li></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -475,33 +490,33 @@
   <div class="wrap exp-grid">
     <h2 class="h2 display exp-title"><span class="deco d-hex"></span><small>03 — THE JOURNEY</small>EXPERIENCE</h2>
     <div class="exp-side">
-      <p>From running a comic shop floor to building websites and apps — every role sharpened how I lead, serve, and create.</p>
+      <p>From leading retail and hospitality teams to designing and building websites and apps, every role sharpened how I lead, collaborate, and create.</p>
       <div class="meter" aria-hidden="true"><i></i></div>
     </div>
     <div class="jobs">
       <article class="job reveal">
         <span class="idx">01</span>
-        <div><h3>Freelance Designer</h3><p>Freelance work designing web pages, logos, graphic work, and more.</p></div>
-        <div class="when">2023 – Present<br><span class="now">NOW</span></div>
-      </article>
-      <article class="job reveal">
-        <span class="idx">02</span>
-        <div><h3>Grace Family Church</h3><div class="role">Innovation Developer</div><p>Responsible for front-end development and design of website and app. Trained in some SEO.</p></div>
+        <div><h3>Grace Family Church</h3><div class="role">Innovation Developer (UI/UX &amp; Front-End)</div><ul><li>Lead end-to-end design and development of gfcflorida.com pages: requirements, user flows, Figma wireframes and prototypes, responsive HTML/CSS and launch in the Rock RMS CMS.</li><li>Built a shared CSS design system (brand color tokens, reusable components, responsive breakpoints) for a consistent UI across the website and web apps.</li><li>Designed and developed interactive web apps, including an events calendar and group finder, with filters, mobile-first layouts and personalized logged-in views.</li><li>Design and build iOS and Android app screens, HTML email templates and campaign pages, applying SEO best practices.</li><li>Partner with ministry and communications teams to deliver accessible, on-brand digital experiences.</li></ul></div>
         <div class="when">Apr 2022 – Present<br><span class="now">NOW</span></div>
       </article>
       <article class="job reveal">
+        <span class="idx">02</span>
+        <div><h3>Versatile (Freelance)</h3><div class="role">Web Designer &amp; Graphic Designer</div><ul><li>Design and develop small-business websites end to end, from discovery and wireframes to responsive, launched pages.</li><li>Create brand identities (logos, color, typography, brand guidelines) and print collateral, including a 12-page travel booklet.</li></ul></div>
+        <div class="when">2023 – Present<br><span class="now">NOW</span></div>
+      </article>
+      <article class="job reveal">
         <span class="idx">03</span>
-        <div><h3>Grace Family Church</h3><div class="role">Maintenance Supervisor</div><p>Responsible for maintaining facilities and keeping things clean.</p></div>
+        <div><h3>Grace Family Church</h3><div class="role">Maintenance Supervisor</div><ul><li>Managed a team of 6 maintaining church facilities, scheduling and prioritizing work to keep spaces safe, clean and event-ready.</li></ul></div>
         <div class="when">Aug 2021 – Apr 2022</div>
       </article>
       <article class="job reveal">
         <span class="idx">04</span>
-        <div><h3>Strike City</h3><div class="role">Assistant Manager</div><p>Oversaw day-to-day functions and helped with kitchen, bar, and maintenance of equipment.</p></div>
+        <div><h3>Strike City</h3><div class="role">Assistant Manager</div><ul><li>Oversaw daily operations across kitchen, bar and guest services, coordinating staff and equipment maintenance.</li></ul></div>
         <div class="when">Oct 2020 – Aug 2021</div>
       </article>
       <article class="job reveal">
         <span class="idx">05</span>
-        <div><h3>Emerald City Comics</h3><div class="role">Floor Manager</div><p>Oversaw the store front and managed sales associates and stock.</p></div>
+        <div><h3>Emerald City Comics</h3><div class="role">Floor Manager</div><ul><li>Led the sales floor, trained and managed sales associates, and oversaw inventory and customer experience.</li></ul></div>
         <div class="when">Dec 2017 – Oct 2020</div>
       </article>
     </div>
@@ -513,7 +528,8 @@
     <h2 class="h2 display"><span class="deco d-circ" style="background:var(--paper)"></span><small>04 — STUDIES</small>EDUCATION</h2>
     <div class="edu-cards">
       <div class="edu-card reveal"><span class="shape"></span><span class="tag">Degree</span><h3>Associate of Science, Graphic Design</h3><p>Rasmussen University</p></div>
-      <div class="edu-card reveal" style="--d:.12s"><span class="shape"></span><span class="tag">Diploma</span><h3>High School Graduate</h3><p>Florida Virtual School</p></div>
+      <div class="edu-card reveal" style="--d:.12s"><span class="shape"></span><span class="tag">Courses</span><h3>Front-End Web Development &amp; UI/UX Design</h3><p>Codecademy</p></div>
+      <div class="edu-card reveal" style="--d:.24s"><span class="shape"></span><span class="tag">Diploma</span><h3>High School Diploma</h3><p>Florida Virtual School</p></div>
     </div>
   </div>
 </section>
@@ -529,7 +545,7 @@
     </div>
     <div class="foot">
       <span>© 2026 Blake Anglin</span>
-      <span>Front-End Developer · Web &amp; Graphic Design</span>
+      <span>Web Designer · Graphic Designer</span>
     </div>
   </div>
 </footer>
